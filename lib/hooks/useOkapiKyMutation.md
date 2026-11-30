@@ -29,7 +29,7 @@ Name | type | description | default | required
 `api` | string | Base API endpoint.  | - | true
 `options` | object | Additional useMutation options. | - | false
 `errorHandling` | boolean | 	Enables or disables automatic error handling. When enabled, an error callout is displayed if the query fails. | true | false
-`autoRefresh` | boolean | Whether to invalidate queries matching the mutation key after a successful mutation. Active matching queries are automatically refetched. | true | false
+`autoRefresh` | boolean | Whether to automatically refresh queries for the same API after a successful mutation. All queries matching `[namespace, api]` are invalidated. Active matching queries are refetched. After DELETE, the detail query is removed instead of being refetched. | true | false
 
 ## Return Value
 
