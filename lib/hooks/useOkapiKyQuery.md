@@ -3,6 +3,7 @@
 ## Usage
 
 A hook for fetching data from Okapi using `useOkapiKy` and `useQuery` from `react-query`.
+The query key is now generated automatically from `namespace`, `api`, `id`, and `params`.
 
 
 ### When to use
@@ -17,7 +18,6 @@ For anything else (e.g. responses that are not JSON, requests that trigger an ac
 
 Name | type | description | default | required
 --- | --- | --- | --- | ---
-`queryKey` | string or array | Unique key for the query. If not provided, [`${api}/${id}`, params] is used. | - | false
 `id` | string | Resource ID. Will be appended to the base API (${api}/${id}). | - | false
 `api` | string | Base API endpoint. | - | true
 `params` | object | URL search parameters (query string parameters). | - | false
@@ -46,7 +46,6 @@ For more see [useQuery documentation](https://tanstack.com/query/v3/docs/react/r
   import { useOkapiKyQuery } from '@folio/stripes-leipzig-components';
 
   const { data: book, isLoading: isLoadingBook, isError, error } = useOkapiKyQuery({
-    queryKey: ['books', bookId],
     id: bookId,
     api: 'books',
     errorHandling: false,
