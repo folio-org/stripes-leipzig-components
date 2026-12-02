@@ -22,7 +22,7 @@ Name | type | description | default | required
 `api` | string | Base API endpoint. | - | true
 `params` | object | URL search parameters (query string parameters). | - | false
 `options` | object | Additional useQuery options. | - | false
-`errorHandling` | boolean | 	Enables or disables automatic error handling. When enabled, an error callout is displayed if the query fails. | true | false
+`errorHandling` | boolean | Enables or disables automatic error handling. When enabled, an error callout is displayed if the query fails. | true | false
 
 
 ## Return Value
