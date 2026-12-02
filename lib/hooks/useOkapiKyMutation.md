@@ -28,7 +28,7 @@ Name | type | description | default | required
 `id` | string | Resource ID. Required for PUT and DELETE (unless `useDelete` is called with `withoutId: true`). | - | conditional
 `api` | string | Base API endpoint.  | - | true
 `options` | object | Additional useMutation options. | - | false
-`errorHandling` | boolean | 	Enables or disables automatic error handling. When enabled, an error callout is displayed if the query fails. | true | false
+`errorHandling` | boolean | Enables or disables automatic error handling. When enabled, an error callout is displayed if the mutation fails. | true | false
 `autoRefresh` | boolean | Whether to automatically refresh queries for the same API after a successful mutation. All queries matching `[namespace, api]` are invalidated. Active matching queries are refetched. After DELETE, the detail query is removed instead of being refetched. | true | false
 
 ## Return Value
