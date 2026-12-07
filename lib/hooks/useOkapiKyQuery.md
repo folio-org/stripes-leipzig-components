@@ -3,7 +3,7 @@
 ## Usage
 
 A hook for fetching data from Okapi using `useOkapiKy` and `useQuery` from `react-query`.
-The query key is generated from `namespace`, `api`, `id` and `params`: `[namespace, api, id ?? null, params]`.
+The query key is generated from `namespace`, `api`, `id` and `params`: `[namespace, api, id ?? null, params]`. Use `buildOkapiKyKey({ namespace, api, id, params })` to build it, e.g. for `invalidateQueries`.
 
 
 ### When to use
