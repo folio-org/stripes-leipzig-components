@@ -72,6 +72,8 @@ jest.mock('@folio/stripes/core', () => {
       return <Component {...rest} mutator={fakeMutator} resources={fakeResources} stripes={fakeStripes} />;
     },
 
+    useCallout: jest.fn(() => ({ sendCallout: jest.fn() })),
+
     useOkapiKy: jest.fn(),
 
     useNamespace: jest.fn().mockReturnValue(['module-namespace']),

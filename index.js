@@ -6,6 +6,7 @@ export { default as NoPermissionMessage } from './lib/NoPermissionMessage';
 export { default as RepeatableTextField } from './lib/RepeatableTextField';
 
 export {
+  buildOkapiKyKey,
   useOkapiKyMutation,
   useOkapiKyQuery,
 } from './lib/hooks';

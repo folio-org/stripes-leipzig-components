@@ -24,10 +24,12 @@ For anything else (e.g. responses that are not JSON, requests that trigger an ac
 
 Name | type | description | default | required
 --- | --- | --- | --- | ---
-`mutationKey` | string, array | Unique key for the mutation. | - | false
+`mutationKey` | string, array | Unique key for the mutation. The namespace is automatically prepended to the key. | - | false
 `id` | string | Resource ID. Required for PUT and DELETE (unless `useDelete` is called with `withoutId: true`). | - | conditional
 `api` | string | Base API endpoint.  | - | true
 `options` | object | Additional useMutation options. | - | false
+`errorHandling` | boolean | Enables or disables automatic error handling. When enabled, an error callout is displayed if the mutation fails. | true | false
+`autoRefresh` | boolean | Whether to automatically refresh queries for the same API after a successful mutation. All queries matching `[namespace, api]` are invalidated. Active matching queries are refetched. After DELETE, the detail query is removed instead of being refetched. | true | false
 
 ## Return Value
 
@@ -69,6 +71,7 @@ For more see [useMutation documentation](https://tanstack.com/query/v3/docs/reac
   const { useCreate } = useOkapiKyMutation({
     mutationKey: 'books',
     api: '/books',
+    errorHandling: false,
   });
 
   const { mutateAsync: createBook } = useCreate({
